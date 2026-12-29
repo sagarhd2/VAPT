@@ -1,164 +1,505 @@
 
-# 🛡️ AI-Powered VAPT Automation Platform
+# Aegis VAPT — AI-Powered Vulnerability Assessment Platform
 
-An AI-powered Vulnerability Assessment and Penetration Testing (VAPT) platform designed to automate security assessment workflows, identify potential vulnerabilities, and generate intelligent security insights.
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-Aegis%20VAPT-7C3AED?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" />
+</p>
 
-The project aims to simplify the vulnerability assessment process by combining Python-based security tools with AI-powered analysis.
+## Overview
 
-## 🚀 Project Overview
+Aegis VAPT is an AI-assisted Vulnerability Assessment and Penetration Testing platform designed to organize authorized security assessments, discover assets, identify potential security weaknesses, analyse evidence and generate security reports.
 
-This platform is designed to help security researchers and penetration testers perform structured security assessments of authorized targets.
+The platform combines built-in security assessment engines with Google Gemini AI to support vulnerability analysis and remediation guidance.
 
-Users can provide a target IP address or URL, configure a scan, monitor the assessment progress, and review the security findings.
+It provides a centralized interface for managing assessments, monitoring scan progress, reviewing discovered assets and analysing security findings.
 
-## ✨ Key Features
+> **Project status:** Under active development. Detection capabilities depend on the implemented scanner modules, target configuration, available tools and collected evidence. This project does not guarantee detection of every vulnerability.
 
-- **Target Management:** Enter and manage target IP addresses and URLs.
-- **Subdomain Enumeration:** Discover associated subdomains.
-- **Directory Enumeration:** Identify publicly accessible web directories and endpoints.
-- **Security Assessment:** Analyze potential security weaknesses.
-- **AI-Powered Analysis:** Use an LLM to interpret scan findings and provide security insights.
-- **Real-Time Progress Tracking:** Monitor scanning and assessment stages.
-- **Centralized Dashboard:** View scan information and assessment results.
-- **Security Reporting:** Organize findings for further investigation.
+## Key Features
 
-## 🧰 Technology Stack
+### 1. Network Security Assessment
+- TCP port assessment.
+- Service identification.
+- Network exposure observations.
+- Optional Nmap integration.
+- Network assessment result management.
 
-| Technology | Purpose |
+### 2. Asset Discovery
+- Subdomain discovery within authorized scope.
+- HTTP reachability checks.
+- Web endpoint discovery.
+- Directory and content discovery.
+- Technology identification.
+- Asset inventory management.
+
+### 3. Web Application Security Assessment
+- OWASP-oriented security checks.
+- SQL injection indicators.
+- Cross-site scripting indicators.
+- Authentication and session security observations.
+- Access-control observations.
+- HTTP security header analysis.
+- TLS and SSL configuration assessment.
+- Security misconfiguration identification.
+
+### 4. AI-Powered Security Analysis
+- Google Gemini integration.
+- AI-assisted finding explanations.
+- Security impact analysis.
+- Remediation recommendations.
+- Vulnerability evidence interpretation.
+- Knowledge-based security research.
+
+### 5. Vulnerability Intelligence
+- CVE-related intelligence.
+- Component and version correlation.
+- Vulnerability classification.
+- Severity and confidence assessment.
+- CWE references where supported by evidence.
+
+### 6. Security Reporting
+- PDF report generation.
+- HTML report generation.
+- Assessment summaries.
+- Vulnerability details.
+- Evidence and remediation information.
+- Scan history and assessment records.
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| Python | Backend development |
-| Google AI Studio | AI integration and development |
-| LLM | Intelligent security analysis |
-| Nmap | Network security assessment |
-| Subfinder | Subdomain enumeration |
-| Amass | Attack surface discovery |
-| Gobuster | Directory enumeration |
-| FFUF | Web content discovery |
-| Nikto | Web server assessment |
-| Nuclei | Vulnerability detection |
-| HTTPX | HTTP service probing |
+| Frontend | React 19 |
+| Programming Language | TypeScript |
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Database | SQLite |
+| Database Library | better-sqlite3 |
+| AI Integration | Google Gemini API |
+| AI SDK | @google/genai |
+| HTML Parsing | Cheerio |
+| PDF Generation | PDFKit |
+| Network Assessment | Built-in TCP checks |
+| Optional Network Tool | Nmap |
+| Optional Web Scanner | OWASP ZAP |
+| Testing | Node.js Test Runner and tsx |
 
-## ⚙️ Project Workflow
-
-1. Enter the authorized target IP address or URL.
-2. Initialize the security assessment.
-3. Perform subdomain and directory enumeration.
-4. Collect available security assessment information.
-5. Analyze the collected findings.
-6. Process findings through the AI analysis engine.
-7. Display identified security observations.
-8. Review the assessment results.
-
-## 📂 Project Structure
+## Project Architecture
 
 ```text
-VAPT-Automation/
+VAPT-main/
 │
 ├── backend/
-│   ├── scanner/
-│   ├── enumeration/
-│   ├── analysis/
-│   └── ai_engine/
+│   ├── research/
+│   └── scanners/
+│       └── port_scanner.py
 │
-├── frontend/
+├── data/
+│   └── aegis_vapt.db
 │
-├── config/
+├── server/
+│   ├── scanners/
+│   │   └── owasp/
+│   │
+│   ├── aiEngine.ts
+│   ├── cveIntelligence.ts
+│   ├── correlationEngine.ts
+│   ├── coverageEngine.ts
+│   ├── db.ts
+│   ├── deepResearchEngine.ts
+│   ├── errorLogger.ts
+│   ├── geminiClient.ts
+│   ├── knowledgeRag.ts
+│   ├── orchestrator.ts
+│   ├── pdfReport.ts
+│   ├── htmlReport.ts
+│   ├── security.ts
+│   └── skillIngestion.ts
 │
-├── reports/
+├── src/
+│   ├── components/
+│   ├── App.tsx
+│   ├── api.ts
+│   ├── main.tsx
+│   └── types.ts
 │
-├── requirements.txt
+├── tests/
+│
+├── index.html
+├── package.json
+├── bun.lock
+├── server.ts
+├── tsconfig.json
+├── vite.config.ts
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
-*Note: The structure above is a suggested overview. Adjust it to match your actual repository.*
+## Installation and Setup
 
-## 🔧 Installation
+### Prerequisites
 
-### 1. Clone the repository
+Install the following:
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+- Node.js 22 or later recommended.
+- npm or Bun.
+- Git.
+- Google Gemini API key for AI features.
+- Nmap (optional).
+- OWASP ZAP (optional).
 
-### 2. Navigate to the project
-
-```bash
-cd YOUR_PROJECT_FOLDER
-```
-
-### 3. Create a virtual environment
+Check installed versions:
 
 ```bash
-python -m venv venv
+node --version
+npm --version
+git --version
 ```
 
-### 4. Activate the environment
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/sagarhd2/YOUR_REPOSITORY.git
+```
+
+Move into the project directory:
+
+```bash
+cd YOUR_REPOSITORY
+```
+
+Replace `YOUR_REPOSITORY` with your actual GitHub repository name.
+
+### Step 2: Install dependencies
+
+Using npm:
+
+```bash
+npm install
+```
+
+Alternatively, using Bun:
+
+```bash
+bun install
+```
+
+Use one package manager consistently for your working copy.
+
+### Step 3: Configure environment variables
+
+Create your environment file.
 
 Linux / Kali Linux:
 
 ```bash
-source venv/bin/activate
+cp .env.example .env
 ```
 
-Windows:
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and configure the required values.
+
+Example:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+PORT=3000
+HOST=0.0.0.0
+AEGIS_DB_PATH=data/aegis_vapt.db
+
+# Optional OWASP ZAP configuration
+# ZAP_API_URL=http://127.0.0.1:8080
+```
+
+Never publish your API key or private environment file.
+
+### Step 4: Start the application
 
 ```bash
-venv\Scripts\activate
+npm run dev
 ```
 
-### 5. Install dependencies
+Or:
 
 ```bash
-pip install -r requirements.txt
+bun run dev
 ```
 
-### 6. Configure environment variables
+Open your browser:
 
-Create a `.env` file and configure the required API credentials and application settings.
+```text
+http://localhost:3000
+```
 
-Never upload API keys or passwords to GitHub.
+## Available Commands
 
-### 7. Run the application
+| Command | Description |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Start development server |
+| `npm run build` | Build frontend |
+| `npm run preview` | Preview frontend build |
+| `npm run lint` | Run configured TypeScript checks |
+| `npm run start` | Start application server |
 
-Use the appropriate startup command configured in your project.
+## Assessment Workflow
 
-## 🎯 Project Objectives
+The general assessment workflow is:
 
-- Automate repetitive vulnerability assessment tasks.
-- Improve security assessment workflows.
-- Integrate AI into cybersecurity analysis.
-- Simplify the interpretation of security findings.
-- Build a centralized platform for security assessment.
+```text
+        Start
+          |
+          v
+   Create Assessment
+          |
+          v
+   Configure Target
+          |
+          v
+   Validate Scope
+          |
+          v
+   Select Scan Modules
+          |
+          v
+   Start Assessment
+          |
+          v
+   Asset Discovery
+          |
+          v
+   Security Assessment
+          |
+          v
+   Collect Evidence
+          |
+          v
+   AI-Assisted Analysis
+          |
+          v
+   Review Findings
+          |
+          v
+   Generate Report
+          |
+          v
+         End
+```
 
-## 🔮 Future Enhancements
+## AI Integration
 
-- Advanced vulnerability classification.
-- CVE and CVSS-based risk analysis.
-- Improved AI-powered security recommendations.
-- Automated report generation.
-- Scan history and assessment comparison.
-- Enhanced dashboard and visualization.
-- Expanded API security assessment capabilities.
+Aegis VAPT integrates Google Gemini to support security analysis.
 
-## 🔐 Ethical Usage
+The AI integration can assist with:
 
-This project is developed for educational purposes, cybersecurity research, and authorized security assessments.
+- Explaining security observations.
+- Analysing collected evidence.
+- Identifying possible vulnerability causes.
+- Providing remediation recommendations.
+- Summarising assessment results.
+- Supporting security knowledge retrieval.
 
-**Important:** Only scan systems, networks, and applications for which you have explicit permission.
+### Knowledge Base and RAG
 
-The developer is not responsible for unauthorized or malicious use of this project.
+The project includes a knowledge ingestion and retrieval component.
 
-## 👨‍💻 Developer
+Its purpose is to collect relevant security reference material and retrieve useful information during AI analysis.
+
+Important distinction:
+
+**RAG is not model fine-tuning.**
+
+The knowledge base provides reference material to Gemini during analysis. It does not automatically retrain Gemini or guarantee that the scanner can detect every vulnerability.
+
+Imported security content should be treated as untrusted reference material and reviewed before use.
+
+## Vulnerability Classification
+
+The platform can organize findings using severity levels:
+
+| Severity | Description |
+|---|---|
+| Critical | Extremely serious security exposure supported by evidence |
+| High | Significant security risk |
+| Medium | Moderate security weakness |
+| Low | Lower-impact security issue |
+| Informational | Security observation or recommendation |
+
+Each finding should distinguish:
+
+- Severity.
+- Confidence.
+- Validation status.
+- Affected asset.
+- Evidence.
+- Security impact.
+- Remediation.
+
+A vulnerability should not be marked confirmed only because an AI model suggests it. Findings require supporting technical evidence.
+
+## Database
+
+Aegis VAPT uses SQLite for local application persistence.
+
+Default database path:
+
+```text
+data/aegis_vapt.db
+```
+
+The database supports application data such as assessment records, findings, assets and execution information according to the implemented schema.
+
+Back up the database before making major changes.
+
+Do not commit databases containing sensitive assessment information.
+
+## Testing
+
+Run the TypeScript test suite:
+
+```bash
+node --import tsx --test tests/*.test.ts
+```
+
+Run the configured checks:
+
+```bash
+npm run lint
+npm run build
+```
+
+Python test files may require additional Python dependencies. Inspect their imports before running them; there is no top-level `requirements.txt` in this repository.
+
+### Recommended Local Testing Environment
+
+Use deliberately vulnerable applications in a local environment for authorized security testing.
+
+Examples:
+
+- OWASP Juice Shop.
+- DVWA.
+- OWASP WebGoat.
+
+Example local Juice Shop URL:
+
+```text
+http://127.0.0.1:3000
+```
+
+If the VAPT application and Juice Shop run in separate containers, configure the correct container hostname or host-gateway address rather than assuming localhost refers to both.
+
+## Troubleshooting
+
+### Application does not start
+
+Check the Node.js version:
+
+```bash
+node --version
+```
+
+Reinstall dependencies if necessary:
+
+```bash
+npm install
+```
+
+### Gemini API is not responding
+
+Check:
+
+- Whether `GEMINI_API_KEY` is configured.
+- Whether the API key is valid.
+- Whether the selected Gemini model is available.
+- Whether API quota or rate limits have been reached.
+- Backend logs for errors.
+
+### Port already in use
+
+Try another port:
+
+```bash
+npm run dev -- --port 3001
+```
+
+Open:
+
+```text
+http://localhost:3001
+```
+
+### Nmap is unavailable
+
+Check:
+
+```bash
+nmap --version
+```
+
+Nmap is optional for the basic built-in TCP assessment functionality.
+
+### Database errors
+
+Check the configured database path and filesystem permissions.
+
+Back up existing database data before attempting database repairs or resets.
+
+## Security and Responsible Use
+
+This project is intended for educational purposes and authorized defensive security assessments.
+
+- Only assess systems you own or have explicit permission to test.
+- Keep all testing within the approved scope.
+- Do not access private information.
+- Do not disrupt services or systems.
+- Protect API keys, credentials and assessment evidence.
+- Review automated findings before making security decisions.
+- Follow applicable laws and organizational testing policies.
+
+## Current Limitations
+
+- Automated assessment can produce false positives and false negatives.
+- Some vulnerabilities require manual verification.
+- Some security categories require authenticated testing or source-code review.
+- CVE matches require reliable component and version evidence.
+- AI-generated explanations can be incorrect.
+- Optional tools may not be installed in every environment.
+- The project does not claim complete vulnerability coverage or commercial scanner parity.
+
+## Future Improvements
+
+Potential development directions:
+
+- Improved vulnerability verification.
+- Expanded OWASP assessment coverage.
+- Better endpoint and asset discovery.
+- More reliable long-running scan execution.
+- Improved evidence collection.
+- Advanced vulnerability intelligence correlation.
+- Improved AI-assisted analysis.
+- More detailed security reports.
+- Expanded automated testing and scan reliability.
+
+## Developer
 
 **Sagar H D**
-
-Cybersecurity Enthusiast | VAPT Learner | AI Engineering Student
 
 - GitHub: https://github.com/sagarhd2
 - LinkedIn: https://www.linkedin.com/in/sagar-h-d-320725332/
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project interesting, consider starring the repository.
+
+Contributions, suggestions and constructive feedback are welcome.
